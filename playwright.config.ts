@@ -16,9 +16,18 @@ export default defineConfig({
     browserName: 'chromium',
     baseURL: appUrl,
   },
-  webServer: {
-    command: 'npm run dev',
-    reuseExistingServer: true,
-    url: appUrl,
-  },
+  webServer: [
+    {
+      command: 'npm run server',
+      port: 3000,
+      reuseExistingServer: true,
+      timeout: 120000,
+    },
+    {
+      command: 'npm run dev',
+      reuseExistingServer: true,
+      url: appUrl,
+      timeout: 120000,
+    },
+  ],
 })
